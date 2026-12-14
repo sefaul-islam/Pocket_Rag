@@ -1,5 +1,9 @@
-from src.llm import llm
+from src.chains import chain
 
-response = llm.invoke("What is Kubernetes?")
+for chunk in chain.stream({
+    "topic": "RDS",
+    "level": "beginner"
+}):
+    print(chunk,end="",flush=True)
 
-print(response.content)
+print()
