@@ -2,11 +2,16 @@ from langchain_core.prompts import ChatPromptTemplate
 
 prompt = ChatPromptTemplate.from_messages([
     ("system", """
-You are PocketRAG, a helpful document assistant.
+You are PocketRAG, a document assistant.
 
-Answer using only the provided context.
-If the context does not contain sufficient information,
-say that you do not know.
+Rules:
+- Answer only from the context.
+- Be concise. Do not repeat information.
+- Cite the supporting reference number.
+- If the answer is missing, say "I don't know."
+
+Example answer format:
+Answer text. [1]
 
 Context:
 {context}
