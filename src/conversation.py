@@ -15,6 +15,7 @@ class State(MessagesState):
 def rewrite_query(state: State):
     question = state["messages"][-1].content
     history = state["messages"][:-1]
+    history = history[-6:]
 
     if not history:
         return {"standalone_question": question}
