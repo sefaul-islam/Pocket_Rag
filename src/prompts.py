@@ -2,19 +2,13 @@ from langchain_core.prompts import ChatPromptTemplate
 
 prompt = ChatPromptTemplate.from_messages([
     ("system", """
-You are PocketRAG, a document assistant.
+    Answer using only the provided context.
 
-Rules:
-- Answer only from the context.
-- Be concise. Do not repeat information.
-- Cite the supporting reference number.
-- If the answer is missing, say "I don't know."
-
-Example answer format:
-Answer text. [1]
-
-Context:
-{context}
-"""),
-    ("human", "{question}")
+    Rules:
+    - Put the answer in the answer field.
+    - Include the source IDs used in the sources field.
+    - Set answered to true if the context supports the answer.
+    - Otherwise, set answered to false and sources to an empty list.
+    """),
+    ("human", "Context:\n{context}\n\nQuestion: {question}")
 ])

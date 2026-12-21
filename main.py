@@ -28,6 +28,10 @@ def main():
         print("Rewritten:", result["standalone_question"])
         print("PocketRAG:", result["messages"][-1].content)
 
+        # New additions
+        print("Sources:", result["response"]["sources"])
+        print("Answered:", result["response"]["answered"])
+
     print("Goodbye!")
 
 

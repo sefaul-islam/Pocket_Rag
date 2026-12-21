@@ -5,17 +5,31 @@ from langgraph.graph import (
     StateGraph, MessagesState, START, END
 )
 from langgraph.checkpoint.memory import InMemorySaver
-from langchain_core.messages import AIMessage
+from langchain_core.messages import ( AIMessage,
+                                     trim_messages,
+)
+from langchain_core.messages.utils import count_tokens_approximately
 
 
 class State(MessagesState):
     standalone_question: str
-
+    response: dict
 
 def rewrite_query(state: State):
     question = state["messages"][-1].content
     history = state["messages"][:-1]
-    history = history[-6:]
+
+    history = trim_messages(
+        history,
+        max_tokens=1000,
+        token_counter=count_tokens_approximately,
+        strategy="last",
+        start_on="human",
+        allow_partial=False
+    )
+
+    print("History size:", len(history))
+    print("History tokens:", count_tokens_approximately(history))
 
     if not history:
         return {"standalone_question": question}
@@ -25,15 +39,23 @@ def rewrite_query(state: State):
         "question": question
     })
 
-    return {"standalone_question": rewritten.strip() or question}
+    print("Raw rewrite:", repr(rewritten))
 
+    rewritten = rewritten.strip()
+
+    if not rewritten.endswith("?"):
+        rewritten = question
+
+    return {"standalone_question": rewritten}
 
 def answer_question(state: State):
-    answer = chain.invoke(
+    response = chain.invoke(
         state["standalone_question"]
     )
 
-    return {"messages": [AIMessage(content=answer)]}
+    return {"messages": [AIMessage(content=response.answer)],
+            "response": response.model_dump()
+            }
 
 
 builder = StateGraph(State)

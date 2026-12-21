@@ -1,24 +1,29 @@
-from src.conversation import conversation_graph
-from langchain_core.messages import HumanMessage
+from src.llm import llm
+from pydantic import BaseModel
 
-config = {
-    "configurable": {
-        "thread_id": "conversation_1"
-    }
-}
 
-questions = [
-    "What is Kubernetes?",
-    "What is its smallest deployable unit?"
-]
+class RagResponse(BaseModel):
+    answer: str
+    sources: list[int]
+    answered: bool
 
-for question in questions:
-    result = conversation_graph.invoke({
-        "messages": [HumanMessage(content=question)]
-    }, config=config)
 
-    print("Question:", question)
-    print("Rewritten:", result["standalone_question"])
-    print("Answer:", result["messages"][-1].content)
-    print("Total messages:", len(result["messages"]))
-    print()
+structured_llm = llm.with_structured_output(
+    RagResponse,
+    method="json_schema"
+)
+
+result = structured_llm.invoke("""
+Use only the provided context.
+If the context is insufficient, set answered to false
+and sources to an empty list.
+
+Context:
+[1] Kubernetes is a container orchestration platform.
+
+Question: What is Kubernetes?
+""")
+
+print(result)
+print(type(result))
+print(result.answer)
