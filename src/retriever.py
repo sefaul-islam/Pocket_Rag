@@ -1,19 +1,18 @@
-from src.vectorstore import vector_store
 from langchain_core.runnables import RunnableLambda
+from src.config import settings
+from src.vectorstore import vector_store
 
-DISTANCE_THRESHOLD = 1.0
 
-def retrieve(query):
+def retrieve(query: str):
     results = vector_store.similarity_search_with_score(
         query=query,
-        k=2
+        k=settings.top_k,
     )
 
-    documents = []
+    return [
+        doc for doc, score in results
+        if score <= settings.distance_threshold
+    ]
 
-    for doc, score in results:
-        if score<=DISTANCE_THRESHOLD:
-            documents.append(doc)
-    return documents
 
 retriever = RunnableLambda(retrieve)

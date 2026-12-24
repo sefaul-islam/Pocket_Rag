@@ -1,31 +1,26 @@
 from langchain_core.tools import tool
-from src.retriever import retriever
-from src.formatters import formatter
+from src.calculator import safe_calculate
+from src.formatters import format_docs
+from src.retriever import retrieve
 
 
 @tool
 def search_documents(query: str) -> str:
     """Search local documents for information relevant to a question."""
-
-    documents = retriever.invoke(query)
-    print("Searching documents:", query)
-
+    documents = retrieve(query)
     if not documents:
         return "No relevant documents found."
-
-    return formatter.invoke(documents)
-
-
-@tool
-def multiply(a: int, b: int) -> int:
-    """Multiply two integers."""
-    return a * b
+    return format_docs(documents)
 
 
 @tool
-def add(a: int, b: int) -> int:
-    """Add two integers."""
-    return a + b
+def calculate(expression: str) -> str:
+    """Evaluate a basic arithmetic expression like '(125 * 32) + 50'."""
+    try:
+        result = safe_calculate(expression)
+        return str(result)
+    except ValueError as err:
+        return f"Calculation error: {err}"
 
 
-tools = [search_documents, multiply, add]
+tools = [search_documents, calculate]

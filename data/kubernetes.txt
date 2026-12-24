@@ -1,7 +1,15 @@
-Kubernetes is a container orchestration platform.
+# Kubernetes Core Concepts
 
-A Pod is the smallest deployable unit in Kubernetes.
+Kubernetes (K8s) is an open-source container orchestration platform designed to automate deploying, scaling, and operating containerized applications across clusters of machines.
 
-A Deployment manages ReplicaSets and provides rolling updates.
+## Pods
+A Pod is the smallest deployable computing unit in Kubernetes. A Pod wraps one or more tightly coupled containers that share the same network namespace (IP address and port space) and storage volumes. Pods are ephemeral: if a Pod crashes or a node fails, Kubernetes does not repair it — instead, a controller creates a brand-new Pod to replace it.
 
-A Service provides stable network access to Pods.
+## Deployments and ReplicaSets
+A Deployment provides declarative updates for Pods and ReplicaSets. You describe the desired state (for example, 3 replicas running version 1.2 of an app), and the Deployment controller changes the actual state at a controlled rate. Deployments manage ReplicaSets underneath and support rolling updates with zero downtime as well as instant rollbacks to previous revisions.
+
+## Services
+Because Pods are ephemeral and get new IP addresses whenever they are recreated, a Service provides a stable network endpoint (a fixed virtual IP and DNS name) to expose a set of Pods. Common Service types include ClusterIP (internal cluster access only), NodePort (exposes a port on each node), and LoadBalancer (provisions an external cloud load balancer).
+
+## ConfigMaps and Secrets
+ConfigMaps store non-confidential configuration data as key-value pairs so you can decouple configuration from container images. Secrets serve a similar purpose for sensitive values like passwords, API tokens, and TLS certificates, and can be mounted as files or injected as environment variables.
