@@ -1,0 +1,92 @@
+[
+  {
+    "id": "chat_greeting",
+    "turns": ["Hi, my name is Sefa!"],
+    "expected_intent": "chat",
+    "expected_answered": true
+  },
+  {
+    "id": "calc_basic",
+    "turns": ["What is (125 * 32) + 50?"],
+    "expected_intent": "calculation",
+    "expected_any_keywords": ["4050"],
+    "expected_answered": true
+  },
+  {
+    "id": "doc_k8s_pod",
+    "turns": ["What is the smallest deployable unit in Kubernetes?"],
+    "expected_intent": "documents",
+    "expected_source": "kubernetes.txt",
+    "expected_any_keywords": ["pod"],
+    "expected_answered": true
+  },
+  {
+    "id": "doc_k8s_services",
+    "turns": ["What are the common Kubernetes Service types?"],
+    "expected_intent": "documents",
+    "expected_source": "kubernetes.txt",
+    "expected_all_keywords": ["clusterip", "nodeport", "loadbalancer"],
+    "expected_answered": true
+  },
+  {
+    "id": "doc_k8s_secrets",
+    "turns": ["What is the difference between ConfigMaps and Secrets?"],
+    "expected_intent": "documents",
+    "expected_source": "kubernetes.txt",
+    "expected_all_keywords": ["configmap", "secret"],
+    "expected_answered": true
+  },
+  {
+    "id": "doc_docker_volumes_synonym",
+    "turns": ["How do I keep database files after a container stops?"],
+    "expected_intent": "documents",
+    "expected_source": "docker.md",
+    "expected_any_keywords": ["volume"],
+    "expected_answered": true
+  },
+  {
+    "id": "doc_docker_compose",
+    "turns": ["What command runs a multi-container app in Docker Compose?"],
+    "expected_intent": "documents",
+    "expected_source": "docker.md",
+    "expected_any_keywords": ["docker compose up"],
+    "expected_answered": true
+  },
+  {
+    "id": "doc_docker_layers",
+    "turns": ["Why should you place COPY near the bottom of a Dockerfile?"],
+    "expected_intent": "documents",
+    "expected_source": "docker.md",
+    "expected_any_keywords": ["rebuild", "cache", "layer"],
+    "expected_answered": true
+  },
+  {
+    "id": "multi_turn_followup",
+    "turns": [
+      "What is a Pod in Kubernetes?",
+      "Why do we need a Service for it?"
+    ],
+    "expected_intent": "documents",
+    "expected_source": "kubernetes.txt",
+    "expected_any_keywords": ["stable", "ephemeral", "ip"],
+    "expected_answered": true
+  },
+  {
+    "id": "abstain_out_of_scope",
+    "turns": ["What is the capital of France?"],
+    "expected_intent": "documents",
+    "expected_answered": false
+  },
+  {
+    "id": "abstain_in_domain_missing",
+    "turns": ["What is a Kubernetes Ingress controller?"],
+    "expected_intent": "documents",
+    "expected_answered": false
+  },
+  {
+    "id": "complex_doc_plus_math",
+    "turns": ["Take the example number of replicas mentioned in the Kubernetes Deployment section and multiply it by 4."],
+    "expected_intent": "complex",
+    "expected_any_keywords": ["12"]
+  }
+]
