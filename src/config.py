@@ -24,6 +24,7 @@ class Settings:
     chunk_overlap: int = 100
     top_k: int = 4
     distance_threshold: float = 1.0
+    rrf_k: int = 60
 
     # Conversation memory & agent guardrails
     history_max_tokens: int = 1000
