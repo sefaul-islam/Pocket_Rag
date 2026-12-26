@@ -88,5 +88,15 @@
     "turns": ["Take the example number of replicas mentioned in the Kubernetes Deployment section and multiply it by 4."],
     "expected_intent": "complex",
     "expected_any_keywords": ["12"]
+  },
+  {
+    "id": "multi_turn_personal_memory",
+    "turns": [
+      "Hi, I am Sefa and I study computer science.",
+      "What subject do I study?"
+    ],
+    "expected_intent": "chat",
+    "expected_any_keywords": ["computer science"],
+    "expected_answered": true
   }
 ]

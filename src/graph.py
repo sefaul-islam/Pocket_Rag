@@ -23,8 +23,10 @@ class AppState(MessagesState):
 
 
 CHAT_SYSTEM_PROMPT = SystemMessage(content=(
-    "You are PocketRAG, a friendly local document assistant. "
-    "Respond concisely to greetings and conversation questions using chat history. "
+    "You are PocketRAG, a friendly local document assistant with persistent memory "
+    "of earlier messages in this conversation thread. "
+    "Respond concisely to greetings and conversation questions using chat history, "
+    "and never claim you lack memory of details already present in the history. "
     "Do not invent facts about external documents."
 ))
 
@@ -44,6 +46,15 @@ llm_with_tools = llm.bind_tools(tools)
 
 def route_node(state: AppState):
     decision = route_request(state["messages"])
+    intent = decision.intent
+    expression = decision.expression
+
+    if intent == "calculation":
+        try:
+            safe_calculate(expression or "")
+        except ValueError:
+            intent = "complex"
+            expression = None
     return {
         "intent": decision.intent,
         "standalone_query": decision.query,
@@ -174,4 +185,8 @@ builder.add_edge("calculation", END)
 builder.add_conditional_edges("agent", tools_condition, {"tools": "tools", END: END})
 builder.add_edge("tools", "agent")
 
-app_graph = builder.compile(checkpointer=InMemorySaver())
+def build_graph(checkpointer=None):
+    return builder.compile(checkpointer=checkpointer or InMemorySaver())
+
+
+app_graph = build_graph()

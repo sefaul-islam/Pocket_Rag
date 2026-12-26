@@ -17,6 +17,7 @@ class Settings:
     # Vector DB & data paths
     data_dir: str = os.getenv("DATA_DIR", "./data")
     chroma_dir: str = os.getenv("CHROMA_DIR", "./chroma_db")
+    memory_db_path: str = os.getenv("MEMORY_DB_PATH","./storage/memory.db")
     collection_name: str = "pocketrag"
 
     # Chunking & retrieval knobs
